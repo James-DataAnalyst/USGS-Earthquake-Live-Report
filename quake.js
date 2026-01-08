@@ -31,7 +31,7 @@ const api =
 //const api ="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/1.0_month.geojson";
 
 /* Scales */
-const radiusScale = d3.scaleSqrt().domain([0, 10]).range([3, 15]);
+const radiusScale = d3.scaleSqrt().domain([0, 10]).range([4, 20]);
 const color = d3
   .scaleOrdinal()
   .domain(["green", "yellow", "orange", "red", null])
