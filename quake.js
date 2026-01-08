@@ -137,8 +137,8 @@ d3.json(api).then((data) => {
   const sim = d3
     .forceSimulation(nodes)
     .alpha(0.5)
-    .alphaDecay(0.045)
-    .velocityDecay(0.38)
+    .alphaDecay(0.25)
+    .velocityDecay(0.03)
     .force("center", d3.forceCenter(width / 2 + HUD_WIDTH / 3, height / 2))
     .force("charge", d3.forceManyBody().strength(1.6))
     .force(
@@ -153,11 +153,11 @@ d3.json(api).then((data) => {
   /* MORE OBVIOUS IDLE DRIFT */
   d3.interval(() => {
     nodes.forEach((d) => {
-      d.vx += (Math.random() - 0.5) * 0.18;
-      d.vy += (Math.random() - 0.5) * 0.18;
+      d.vx += (Math.random() - 0.5) * 0.35;
+      d.vy += (Math.random() - 0.5) * 0.35;
     });
-    sim.alpha(0.18).restart();
-  }, 1800);
+    sim.alpha(0.25).restart();
+  }, 1200);
 
   /* Breathing */
   d3.timer((t) => {
